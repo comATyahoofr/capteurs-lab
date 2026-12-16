@@ -1,0 +1,66 @@
+﻿<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ .Title }}</title>
+  <style>
+    body { margin: 0; font-family: system-ui, sans-serif; line-height: 1.5; display: flex; flex-direction: column; min-height: 100vh; }
+    header.topbar { background: #1e2229; color: #fff; padding: 0 1.5rem; display: flex; align-items: center; gap: 2rem; height: 50px; }
+    header.topbar .site-title { font-weight: bold; color: #fff; text-decoration: none; font-size: 1.1rem; }
+    header.topbar nav { display: flex; gap: 0.5rem; height: 100%; align-items: center; }
+    header.topbar nav a { color: #ccc; text-decoration: none; padding: 0.4rem 0.9rem; border-radius: 4px; font-weight: 500; }
+    header.topbar nav a:hover { background: #2d333d; color: #fff; }
+    header.topbar nav a.actif { background: #0055cc; color: #fff; }
+    .container { display: flex; flex: 1; }
+    nav.sidebar { width: 240px; flex-shrink: 0; background: #f4f4f6; border-right: 1px solid #ddd; padding: 1.5rem 1rem; }
+    nav.sidebar ul { list-style: none; padding: 0; margin: 0; }
+    nav.sidebar li { margin-bottom: 0.35rem; }
+    nav.sidebar li a { text-decoration: none; color: #444; display: block; padding: 0.25rem 0.5rem; border-radius: 4px; }
+    nav.sidebar li a:hover { background: #e6e6ea; }
+    nav.sidebar li a.actif { background: #0055cc; color: #fff; font-weight: 500; }
+    main { flex: 1; max-width: 900px; padding: 2rem; }
+    .fiche-presentation { margin: 0.5rem 0 1.2rem; }
+    .fiche-top { display: flex; gap: 2rem; align-items: flex-start; flex-wrap: wrap; margin: 1rem 0 1.5rem; }
+    .fiche-gauche { flex: 1 1 260px; }
+    .fiche-gauche p:first-child { margin-top: 0; }
+    .fiche-droite { flex: 1 1 320px; }
+    img { max-height: 220px; max-width: 100%; width: auto; height: auto; border-radius: 6px; display: block; }
+    table { border-collapse: collapse; width: 100%; margin: 0; }
+    th, td { border: 1px solid #ccc; padding: 0.4rem 0.7rem; text-align: left; }
+    pre { padding: 0.8rem; overflow-x: auto; border-radius: 6px; }
+    @media (max-width: 720px) {
+      .container { flex-direction: column; }
+      nav.sidebar { width: auto; border-right: none; border-bottom: 1px solid #ddd; }
+    }
+  </style>
+</head>
+<body>
+  {{- $section := .Section | default "capteurs" -}}
+  {{- $courant := .RelPermalink -}}
+
+  <header class="topbar">
+    <a class="site-title" href="{{ "/" | relURL }}">{{ .Site.Title }}</a>
+    <nav>
+      <a href="{{ "/cartes/" | relURL }}" {{ if eq $section "cartes" }}class="actif"{{ end }}>Cartes</a>
+      <a href="{{ "/capteurs/" | relURL }}" {{ if eq $section "capteurs" }}class="actif"{{ end }}>Capteurs</a>
+      <a href="{{ "/systemes/" | relURL }}" {{ if eq $section "systemes" }}class="actif"{{ end }}>Systèmes</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <nav class="sidebar">
+      <ul>
+        {{- range (where .Site.RegularPages "Section" $section).ByTitle -}}
+          <li>
+            <a href="{{ .RelPermalink }}" {{ if eq .RelPermalink $courant }}class="actif"{{ end }}>
+              {{ .Title }}
+            </a>
+          </li>
+        {{- end -}}
+      </ul>
+    </nav>
+    <main>{{ block "main" . }}{{ end }}</main>
+  </div>
+</body>
+</html>

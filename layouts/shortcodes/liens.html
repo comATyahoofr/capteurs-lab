@@ -1,0 +1,33 @@
+﻿{{- $files := .Page.Resources.Match "description*.md" -}}
+{{- if $files -}}
+<table>
+  <thead>
+    <tr><th>Description</th><th>Lien</th></tr>
+  </thead>
+  <tbody>
+    {{- range sort $files "Name" "asc" "asc" -}}
+      {{- $clean := replace .RawContent "\r\n" "\n" -}}
+      {{- $lines := split (trim $clean "\n ") "\n" -}}
+      {{- if gt (len $lines) 0 -}}
+        {{- $last := trim (index $lines (sub (len $lines) 1)) " \t" -}}
+        {{- $desc := delimit (first (sub (len $lines) 1) $lines) "\n" -}}
+        <tr>
+          <td>{{ $desc | markdownify }}</td>
+          <td>
+            {{- if or (hasPrefix $last "http://") (hasPrefix $last "https://") -}}
+              <a href="{{ $last }}" target="_blank">{{ $last }}</a>
+            {{- else -}}
+              {{- with $.Page.Resources.GetMatch $last -}}
+                <a href="{{ .RelPermalink }}" target="_blank">{{ $last }} ({{ div (len .Content) 1024 }} Ko)</a>
+              {{- else -}}
+                {{ $last }}
+              {{- end -}}
+            {{- end -}}
+          </td>
+        </tr>
+      {{- end -}}
+    {{- end -}}
+  </tbody>
+</table>
+{{- end -}}
+

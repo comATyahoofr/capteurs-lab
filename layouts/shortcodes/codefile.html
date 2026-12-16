@@ -1,0 +1,14 @@
+﻿{{- $file := .Get "file" -}}
+{{- $lang := .Get "lang" | default "cpp" -}}
+{{- $res := .Page.Resources.GetMatch $file -}}
+{{- if $res -}}
+  <div class="code-block">
+    <div class="code-meta">
+      <span>{{ $file }}</span>
+      <a href="{{ $res.RelPermalink }}" download>Télécharger</a>
+    </div>
+    {{- highlight $res.Content $lang "" -}}
+  </div>
+{{- else -}}
+  {{- errorf "Fichier introuvable dans %s : %s" .Page.File.Path $file -}}
+{{- end -}}

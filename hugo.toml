@@ -1,0 +1,14 @@
+﻿baseURL = "https://example.org"
+locale = "fr-FR"
+title = "Matériel"
+
+[taxonomies]
+  mesure = "mesures"
+  protocole = "protocoles"
+  cible = "cibles"
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+

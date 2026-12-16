@@ -1,0 +1,55 @@
+﻿{{ define "main" }}
+  <h1>{{ .Title }}</h1>
+
+  {{ with .Resources.GetMatch "presentation.md" }}
+    <div class="fiche-presentation">
+      {{ .Content }}
+    </div>
+  {{ end }}
+
+  <div class="fiche-top">
+    <div class="fiche-gauche">
+      <p><strong>Alimentation :</strong> {{ .Params.alimentation_v }} V · <strong>Logique :</strong> {{ .Params.logique_v }} V</p>
+      {{ with .Params.adresse_i2c }}
+        <p><strong>Adresse I2C :</strong> {{ delimit . ", " }}</p>
+      {{ end }}
+      {{ with .Resources.GetMatch "photo.*" }}
+        {{ $img := .Resize "1200x webp" }}
+        <img src="{{ $img.RelPermalink }}" alt="{{ $.Title }}">
+      {{ end }}
+    </div>
+
+    {{ with .Params.brochage }}
+    <div class="fiche-droite">
+      <table>
+        <thead>
+          <tr>
+            <th>Brochage</th>
+            <th>
+              {{- with $.Resources.GetMatch "cablage_esp32.*" -}}
+                <a href="{{ .RelPermalink }}" target="_blank">ESP32</a>
+              {{- else -}}
+                ESP32
+              {{- end -}}
+            </th>
+            <th>
+              {{- with $.Resources.GetMatch "cablage_arduino.*" -}}
+                <a href="{{ .RelPermalink }}" target="_blank">Arduino Uno</a>
+              {{- else -}}
+                Arduino Uno
+              {{- end -}}
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {{ range . }}
+          <tr><td>{{ .pin }}</td><td>{{ .esp32 }}</td><td>{{ .uno }}</td></tr>
+          {{ end }}
+        </tbody>
+      </table>
+    </div>
+    {{ end }}
+  </div>
+
+  {{ .Content }}
+{{ end }}

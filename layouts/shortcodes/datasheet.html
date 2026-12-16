@@ -1,0 +1,7 @@
+﻿{{- with .Page.Params.datasheet -}}
+  {{- with $.Page.Resources.GetMatch . -}}
+    <p><a href="{{ .RelPermalink }}">Datasheet PDF ({{ div (len .Content) 1024 }} Ko)</a></p>
+  {{- else -}}
+    {{- errorf "Datasheet introuvable dans %s : %s" $.Page.File.Path . -}}
+  {{- end -}}
+{{- end -}}
