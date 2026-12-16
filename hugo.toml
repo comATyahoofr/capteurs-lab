@@ -1,4 +1,4 @@
-﻿baseURL = "https://example.org"
+﻿baseURL = "https://comatyahoofr.github.io/capteurs-lab/"
 locale = "fr-FR"
 title = "Matériel"
 
@@ -11,4 +11,5 @@ title = "Matériel"
   [markup.goldmark]
     [markup.goldmark.renderer]
       unsafe = true
+
 
