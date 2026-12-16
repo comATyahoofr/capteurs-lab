@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ .Title }}</title>
+  <link href="{{ "pagefind/pagefind-ui.css" | relURL }}" rel="stylesheet">
   <style>
     body { margin: 0; font-family: system-ui, sans-serif; line-height: 1.5; display: flex; flex-direction: column; min-height: 100vh; }
     header.topbar { background: #1e2229; color: #fff; padding: 0 1.5rem; display: flex; align-items: center; gap: 2rem; height: 50px; }
@@ -13,7 +14,9 @@
     header.topbar nav a:hover { background: #2d333d; color: #fff; }
     header.topbar nav a.actif { background: #0055cc; color: #fff; }
     .container { display: flex; flex: 1; }
-    nav.sidebar { width: 240px; flex-shrink: 0; background: #f4f4f6; border-right: 1px solid #ddd; padding: 1.5rem 1rem; }
+    nav.sidebar { width: 250px; flex-shrink: 0; background: #f4f4f6; border-right: 1px solid #ddd; padding: 1.2rem 1rem; }
+    nav.sidebar .sidebar-title { text-align: center; font-size: 1.15rem; font-weight: bold; margin: 0 0 0.8rem; padding-bottom: 0.5rem; border-bottom: 1px solid #ddd; color: #1e2229; }
+    #search { margin-bottom: 1rem; --pagefind-ui-scale: 0.78; --pagefind-ui-primary: #0055cc; }
     nav.sidebar ul { list-style: none; padding: 0; margin: 0; }
     nav.sidebar li { margin-bottom: 0.35rem; }
     nav.sidebar li a { text-decoration: none; color: #444; display: block; padding: 0.25rem 0.5rem; border-radius: 4px; }
@@ -38,6 +41,7 @@
 <body>
   {{- $section := .Section | default "capteurs" -}}
   {{- $courant := .RelPermalink -}}
+  {{- $titres := dict "cartes" "Cartes" "capteurs" "Capteurs" "systemes" "Systèmes" -}}
 
   <header class="topbar">
     <a class="site-title" href="{{ "" | relURL }}">{{ .Site.Title }}</a>
@@ -50,6 +54,8 @@
 
   <div class="container">
     <nav class="sidebar">
+      <h2 class="sidebar-title">{{ index $titres $section | default ($section | title) }}</h2>
+      <div id="search"></div>
       <ul>
         {{- range (where .Site.RegularPages "Section" $section).ByTitle -}}
           <li>
@@ -60,8 +66,16 @@
         {{- end -}}
       </ul>
     </nav>
-    <main>{{ block "main" . }}{{ end }}</main>
+    <main data-pagefind-body>{{ block "main" . }}{{ end }}</main>
   </div>
+
+  <script src="{{ "pagefind/pagefind-ui.js" | relURL }}"></script>
+  <script>
+    window.addEventListener("DOMContentLoaded", () => {
+      if (typeof PagefindUI !== "undefined") {
+        new PagefindUI({ element: "#search", showSubResults: false, showImages: false });
+      }
+    });
+  </script>
 </body>
 </html>
-
