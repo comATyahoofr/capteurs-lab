@@ -41,14 +41,14 @@
 <body>
   {{- $section := .Section | default "capteurs" -}}
   {{- $courant := .RelPermalink -}}
-  {{- $titres := dict "cartes" "Cartes" "capteurs" "Capteurs" "systemes" "Systèmes" -}}
-
+  {{- $titres := dict "cartes" "Cartes" "capteurs" "Capteurs" "systemes" "Systèmes" "bus" "Bus" -}}
   <header class="topbar">
     <a class="site-title" href="{{ "" | relURL }}">{{ .Site.Title }}</a>
     <nav>
       <a href="{{ "cartes/" | relURL }}" {{ if eq $section "cartes" }}class="actif"{{ end }}>Cartes</a>
       <a href="{{ "capteurs/" | relURL }}" {{ if eq $section "capteurs" }}class="actif"{{ end }}>Capteurs</a>
       <a href="{{ "systemes/" | relURL }}" {{ if eq $section "systemes" }}class="actif"{{ end }}>Systèmes</a>
+	  <a href="{{ "bus/" | relURL }}" {{ if eq $section "bus" }}class="actif"{{ end }}>Bus</a>
     </nav>
   </header>
 
